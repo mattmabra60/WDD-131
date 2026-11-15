@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book</title>
+
+    <!-- Open Graph (Facebook, LinkedIn, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="RecipeBook">
+    <meta property="og:description" content="Find simple, delicious recipes.">
+    <meta property="og:url" content="/images/recipe favicon/favicon-32x32.png">
+    <meta property="og:image" content="social-preview-image.png">
+
+    <!-- X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RecipeBook">
+    <meta name="twitter:description" content="Find simple, delicious recipes.">
+    <meta name="twitter:image" content="social-preview-image.png">
+
+    <link rel="icon" type="image/x-icon" href="images/recipe favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="images/recipe favicon/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="logo">
+        <img src="images/recipe-book.png" alt="recipe book logo">
+        <p id="title-shift">RecipeBook</p>
+    </header>
+
+    <form role="search">
+        <input type="search" placeholder="Find a recipe" aria-label="search the site to find a recipe" required>
+        <button type="submit" aria-label="search"><img src="images/search.svg" alt=""></button>
+    </form>
+    <hr>
+
+    <main>
+        <article class="recipe-card">
+            <img src="images/apple-crisp.jpg" alt="a bowl of apple crisp topped with vanilla ice cream">
+            <div>
+                <span class="tag">dessert</span>
+                <h1>Apple Crisp</h1>
+                <span class="rating" role="img" aria-label="Rating: 4 out of 5 stars">
+                    <span aria-hidden="true" class="icon-star">⭐</span>
+                    <span aria-hidden="true" class="icon-star">⭐</span>
+                    <span aria-hidden="true" class="icon-star">⭐</span>
+                    <span aria-hidden="true" class="icon-star">⭐</span>
+                    <span aria-hidden="true" class="icon-star-empty">☆</span>
+                </span>
+                <p>This apple crisp recipe is a simple yet delicious fall dessert that's great served warm with vanilla ice cream.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <a id="flaticon" href="https://www.flaticon.com/free-icons/recipe" title="recipe icons">Recipe icons created by Freepik - Flaticon</a>
+        <div class="social">
+            <!-- Social media icons provided under CC from https://www.iconfinder.com/AlfredoCreates  -->
+            <a href="#"><img src="images/instagram_icon.svg" alt="instagram icon"></a>
+            <a href="#"><img src="images/youtube_icon.svg" alt="youtube icon"></a>
+            <a href="#"><img src="images/pinterest_icon.svg" alt="pinterest icon"></a>
+        </div>
+    </footer>
+</body>
+</html>
