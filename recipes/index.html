@@ -26,6 +26,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <script src="javascript.js" defer></script>
 </head>
 <body>
     <header class="logo">
@@ -33,30 +34,16 @@
         <p id="title-shift">RecipeBook</p>
     </header>
 
-    <form role="search">
-        <input type="search" placeholder="Find a recipe" aria-label="search the site to find a recipe" required>
-        <button type="submit" aria-label="search"><img src="images/search.svg" alt=""></button>
-    </form>
+    <form role="search" id="search-form">
+        <input type="search" id="search-input" placeholder="Find a recipe" aria-label="Search the site to find a recipe">
+    <button type="submit" aria-label="search">
+        <img src="images/search.svg" alt="search image icon">
+    </button>
+</form>
     <hr>
 
-    <main>
-        <article class="recipe-card">
-            <img src="images/apple-crisp.jpg" alt="a bowl of apple crisp topped with vanilla ice cream">
-            <div>
-                <span class="tag">dessert</span>
-                <h1>Apple Crisp</h1>
-                <span class="rating" role="img" aria-label="Rating: 4 out of 5 stars">
-                    <span aria-hidden="true" class="icon-star">⭐</span>
-                    <span aria-hidden="true" class="icon-star">⭐</span>
-                    <span aria-hidden="true" class="icon-star">⭐</span>
-                    <span aria-hidden="true" class="icon-star">⭐</span>
-                    <span aria-hidden="true" class="icon-star-empty">☆</span>
-                </span>
-                <p>This apple crisp recipe is a simple yet delicious fall dessert that's great served warm with vanilla ice cream.</p>
-            </div>
-        </article>
-    </main>
-
+<main id="recipe-container">
+</main>
     <footer>
         <a id="flaticon" href="https://www.flaticon.com/free-icons/recipe" title="recipe icons">Recipe icons created by Freepik - Flaticon</a>
         <div class="social">
