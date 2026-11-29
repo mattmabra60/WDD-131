@@ -1,0 +1,495 @@
+<html lang="en-us" data-qb-installed="true"><head>
+		<meta charset="utf-8">
+		<title>Site Plan</title>
+		<link type="text/css" rel="stylesheet" href="site-plan.css">
+	<style>.rdp {
+  --rdp-cell-size: 40px;
+  --rdp-accent-color: #0000ff;
+  --rdp-background-color: #e7edff;
+  --rdp-accent-color-dark: #3003e1;
+  --rdp-background-color-dark: #180270;
+  --rdp-outline: 2px solid var(--rdp-accent-color); /* Outline border for focused elements */
+  --rdp-outline-selected: 2px solid rgba(0, 0, 0, 0.75); /* Outline border for focused _and_ selected elements */
+
+  margin: 1em;
+}
+
+/* Hide elements for devices that are not screen readers */
+.rdp-vhidden {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute !important;
+  top: 0;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  border: 0 !important;
+}
+
+/* Buttons */
+.rdp-button_reset {
+  appearance: none;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  cursor: default;
+  color: inherit;
+  outline: none;
+  background: none;
+  font: inherit;
+
+  -moz-appearance: none;
+  -webkit-appearance: none;
+}
+
+.rdp-button {
+  border: 2px solid transparent;
+}
+
+.rdp-button[disabled] {
+  opacity: 0.25;
+}
+
+.rdp-button:not([disabled]) {
+  cursor: pointer;
+}
+
+.rdp-button:focus:not([disabled]),
+.rdp-button:active:not([disabled]) {
+  color: inherit;
+  border: var(--rdp-outline);
+  background-color: var(--rdp-background-color);
+}
+
+.rdp-button:hover:not([disabled]) {
+  background-color: var(--rdp-background-color);
+}
+
+.rdp-months {
+  display: flex;
+}
+
+.rdp-month {
+  margin: 0 1em;
+}
+
+.rdp-month:first-child {
+  margin-left: 0;
+}
+
+.rdp-month:last-child {
+  margin-right: 0;
+}
+
+.rdp-table {
+  margin: 0;
+  max-width: calc(var(--rdp-cell-size) * 7);
+  border-collapse: collapse;
+}
+
+.rdp-with_weeknumber .rdp-table {
+  max-width: calc(var(--rdp-cell-size) * 8);
+  border-collapse: collapse;
+}
+
+.rdp-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  text-align: left;
+}
+
+.rdp-multiple_months .rdp-caption {
+  position: relative;
+  display: block;
+  text-align: center;
+}
+
+.rdp-caption_dropdowns {
+  position: relative;
+  display: inline-flex;
+}
+
+.rdp-caption_label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 0.25em;
+  white-space: nowrap;
+  color: currentColor;
+  border: 0;
+  border: 2px solid transparent;
+  font-family: inherit;
+  font-size: 140%;
+  font-weight: bold;
+}
+
+.rdp-nav {
+  white-space: nowrap;
+}
+
+.rdp-multiple_months .rdp-caption_start .rdp-nav {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.rdp-multiple_months .rdp-caption_end .rdp-nav {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.rdp-nav_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rdp-cell-size);
+  height: var(--rdp-cell-size);
+  padding: 0.25em;
+  border-radius: 100%;
+}
+
+/* ---------- */
+/* Dropdowns  */
+/* ---------- */
+
+.rdp-dropdown_year,
+.rdp-dropdown_month {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rdp-dropdown {
+  appearance: none;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: inherit;
+  opacity: 0;
+  border: none;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.rdp-dropdown[disabled] {
+  opacity: unset;
+  color: unset;
+}
+
+.rdp-dropdown:focus:not([disabled]) + .rdp-caption_label,
+.rdp-dropdown:active:not([disabled]) + .rdp-caption_label {
+  border: var(--rdp-outline);
+  border-radius: 6px;
+  background-color: var(--rdp-background-color);
+}
+
+.rdp-dropdown_icon {
+  margin: 0 0 0 5px;
+}
+
+.rdp-head {
+  border: 0;
+}
+
+.rdp-head_row,
+.rdp-row {
+  height: 100%;
+}
+
+.rdp-head_cell {
+  vertical-align: middle;
+  text-transform: uppercase;
+  font-size: 0.75em;
+  font-weight: 700;
+  text-align: center;
+  height: 100%;
+  height: var(--rdp-cell-size);
+  padding: 0;
+}
+
+.rdp-tbody {
+  border: 0;
+}
+
+.rdp-tfoot {
+  margin: 0.5em;
+}
+
+.rdp-cell {
+  width: var(--rdp-cell-size);
+  height: 100%;
+  height: var(--rdp-cell-size);
+  padding: 0;
+  text-align: center;
+}
+
+.rdp-weeknumber {
+  font-size: 0.75em;
+}
+
+.rdp-weeknumber,
+.rdp-day {
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--rdp-cell-size);
+  max-width: var(--rdp-cell-size);
+  height: var(--rdp-cell-size);
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: 100%;
+}
+
+.rdp-day_today:not(.rdp-day_outside) {
+  font-weight: bold;
+}
+
+.rdp-day_selected:not([disabled]),
+.rdp-day_selected:focus:not([disabled]),
+.rdp-day_selected:active:not([disabled]),
+.rdp-day_selected:hover:not([disabled]) {
+  color: white;
+  background-color: var(--rdp-accent-color);
+}
+
+.rdp-day_selected:focus:not([disabled]) {
+  border: var(--rdp-outline-selected);
+}
+
+.rdp:not([dir='rtl']) .rdp-day_range_start:not(.rdp-day_range_end) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.rdp:not([dir='rtl']) .rdp-day_range_end:not(.rdp-day_range_start) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.rdp[dir='rtl'] .rdp-day_range_start:not(.rdp-day_range_end) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.rdp[dir='rtl'] .rdp-day_range_end:not(.rdp-day_range_start) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.rdp-day_range_end.rdp-day_range_start {
+  border-radius: 100%;
+}
+
+.rdp-day_range_middle {
+  border-radius: 0;
+}
+</style></head>
+
+	<body>
+		<header>
+			<h1>Project Portfolio Project Plan</h1>
+			<h2>Matthew Abraham</h2>
+			<h2>WDD 131</h2>
+			<!-- In the header above, add the name or your site, your name and class number. For example if you are in section 3 you would put WDD 131.03 -->
+		</header>
+		<main>
+			
+			<hr>
+			<h2>Overview</h2>
+			<h3>Purpose</h3>
+			<p>The purpose of this web page is to display in a dynamic and functionally interesting way, 
+                <br>all of the projects I have worked on up until this point in my schooling</p>
+			<!-- change this -->
+
+			<h3>Audience</h3>
+			<p>Potential Employers</p>
+			<!-- change this -->
+
+			<h3>Dynamic elements</h3>
+            <ul> 
+                <li>Responsive, dynamically resizing code windows and project showcases that adapt to different screen sizes and devices.</li>
+                <li>Fixed or sticky sidebars for persistent navigation and improved content organization.</li>
+                <li>Smooth CSS transitions, transformations, and animations to create polished layout changes and interactions.</li>
+                <li>Interactive buttons and forms that trigger dynamic content updates and user-driven interface changes.</li>
+                <li>Clean, minimalist design that follows modern UI/UX principles, including visual hierarchy, accessibility, consistency, and usability.</li>
+			<!-- change this -->
+
+			<hr>
+			<h2>Branding</h2>
+			<h3>Website Logo</h3>
+			<!-- Replace this with some sort of logo for your site.  A logo can be as simple as the name of your site in a nice font :) -->
+			<img src="Logo-img.svg" alt="Logo image">
+			<hr>
+			<h2>Style Guide</h2>
+
+			<h3>Color Palette</h3>
+			<!--  The colors you choose for a website are one of the most important decisions you will make. Follow the instructions on the activity in iLearn then return and replace the color codes below with the hex color codes (the 6 digit numbers that show at the bottom of each color) for the colors you have chosen below.  You should have at least 2 colors but do not have to fill in all 4 if you do not need them.  -->
+
+			<!-- Copy and paste the URL to your finished palette below Make sure to paste it into both spots -->
+			Palette URL:
+			<a href="https://coolors.co/396e94-e7c24f-a43312-381d2a-aabd8c" target="_blank">https://coolors.co/396e94-e7c24f-a43312-381d2a-aabd8c</a>
+
+			<table class="colors">
+				<tbody>
+					<tr>
+						<th>Primary</th>
+						<th>Secondary</th>
+						<th>Accent 1</th>
+						<th>Accent 2</th>
+					</tr>
+					<!-- Replace the numbers in the boxes below with your hex color codes. Then switch to the site-plan.css file and change your colors there as well. -->
+					<tr>
+						<td class="primary">#E4DFDA</td>
+						<td class="secondary">#869CAC</td>
+						<td class="accent1">#232c33</td>
+						<td class="accent2">#69dd32</td>
+					</tr>
+				</tbody>
+			</table>
+
+			
+
+			<h3>Pseudocode for your project</h3>
+            <p>I will be entirely transparent I had chat help me with inserting the psudocode into the page</p>
+
+            <pre class="pseudocode"><code>MATTHEW ABRAHAM — PORTFOLIO PSEUDOCODE
+HTML structure, JavaScript function stubs, and css style
+
+SCOPE
+• One scrolling page: introduction, project cards, contact/social footer
+• Left sidebar mirrors those sections and each project
+• Right sidebar moves dynamically as you scroll through the projects (Though I might<br> change this later becuase it feels sort of redundant)
+• Browser previews are placeholders now; live embeds/demos are hopefully a future implementation
+• Replace placeholder copy, portrait, project data, and social media's
+
+MATTHEW ABRAHAM — PORTFOLIO PSEUDOCODE
+
+# 01 / HTML — index.html
+
+START HTML
+
+    CREATE PAGE CONTAINER
+
+        CREATE LEFT SIDEBAR
+            ADD SITE LOGO
+            ADD PROFILE IMAGE
+            ADD LINKS TO PAGE SECTIONS
+            ADD PROJECT NAVIGATION
+
+        CREATE MAIN CONTENT
+            CREATE INTRODUCTION SECTION
+                DISPLAY NAME
+                DISPLAY BIO
+
+            CREATE PROJECT SHOWCASE
+                CREATE PROJECT CONTAINER
+                PROVIDE REUSABLE PROJECT CARD TEMPLATE
+
+            CREATE CONTACT SECTION
+                ADD EMAIL LINK
+                ADD SOCIAL MEDIA LINKS
+
+        CREATE RIGHT SIDEBAR
+            ADD PROJECT INDEX
+            ADD LINKS TO INDIVIDUAL PROJECTS
+
+END HTML
+
+# 02 / JAVASCRIPT — javascript.js
+
+START JAVASCRIPT
+
+    CREATE PROJECT DATA LIST
+
+    WHEN PAGE LOADS
+        LOAD PROJECT DATA
+        GENERATE PROJECT CARDS
+        POPULATE PROJECT NAVIGATION
+        INITIALIZE EVENT LISTENERS
+
+    FOR EACH PROJECT
+        CREATE PROJECT CARD
+        DISPLAY PROJECT INFORMATION
+        ADD PROJECT LINKS
+        ADD CARD TO PROJECT SHOWCASE
+    END FOR
+
+    WHEN USER SELECTS NAVIGATION LINK
+        SCROLL TO SELECTED SECTION
+        UPDATE ACTIVE NAVIGATION
+
+    WHEN USER SCROLLS
+        IDENTIFY VISIBLE SECTION OR PROJECT
+        UPDATE SIDEBAR NAVIGATION
+
+    WHEN PROJECT IS SELECTED
+        DISPLAY ADDITIONAL PROJECT INFORMATION
+
+END JAVASCRIPT
+
+03 / CSS — styles.css
+
+DEFINE PAGE LAYOUT
+
+    MOBILE AND TABLET
+        USE THREE-COLUMN GRID
+        REMOVE SIDEBARS FOR CLEANER MOBILE VIEW
+        DISPLAY PROJECT CARDS ON TOP OF EACH OTHER
+        STACK PROJECT CARD CONTENT TO REDUCE WIDTH
+
+    DESKTOP
+        KEEP COLUMN STRUCTURE BUT WIDEN IT
+        KEEP SIDEBARS STICKY (SHOULD KEEP THEM VISIBLE THE ENTIRE PAGE WITHOUT "MOVING")
+        PROJECT DESCRIPTIONS SHOULD SPAN WIDTH OF CARD
+
+STYLE COMPONENTS
+    DEFINE TYPOGRAPHY AND COLOR PALETTE
+    STYLE PROJECT PREVIEW WINDOWS
+    ADD HOVER EFFECTS AND TRANSITIONS
+    MAINTAIN CONSISTENT SPACING
+
+END STYLING
+
+# FUTURE IMPLEMENTATIONS
+- Replace static project previews with interactive embedded demonstrations.
+- Add advanced transitions and animations between interface states.
+- Expand project cards to display additional information when selected.</code></pre>
+
+            <h3>Wireframes</h3>
+			<p>
+				Create wireframes for your project page(s). One for each page and list them
+				here. 
+			</p>
+
+			<h3>Landing page</h3>
+			<p>
+				[Any additional details about home that the wireframe does not make
+				clear]
+			</p>
+			<img src="Wireframe.png" alt="wireframes for the portfolio website" width="900px">
+		</main>
+</body></html>
