@@ -3,7 +3,7 @@ const projects = [
         id: "slime-slayer",
         title: "Slime Slayer",
         category: "Game Development",
-        gif: "assets/slime-slayer-web.gif",
+        gif: "assets/slime-slayer-web.webp",
         description: "Slime Slayer is a simple 2D action platformer developed in Godot. Players take control of a knight defending themselves against an endless wave of hostile slimes on a single platform. The player can move left and right, jump, and swing their sword to defeat incoming enemies. The objective is to survive as long as possible while fighting off an ever-growing stream of slimes. ",
         technologies: ["Godot", "GDScript", "Tiled Map Editor", "Pixelorama"]
     },
@@ -11,7 +11,7 @@ const projects = [
         id: "eink-display",
         title: "E-Ink ESL Display Updater",
         category: "Embedded Systems",
-        gif: "assets/ESL_EINK_updater_walkthrough_web.gif",
+        gif: "assets/ESL_EINK_updater_walkthrough_web.webp",
         description: "This project is a Rasberry Pi Pico W microcontroller-based updater for a 2.9-inch E-Ink display used in electronic shelf labels (ESL). The updater allows users to easily update the content displayed on the E-Ink screen by connecting to a Wi-Fi network and sending new images or text to be displayed. The project demonstrates the use of microcontrollers, wireless communication, and E-Ink technology for low-power display applications.",
         technologies: ["Rasberry Pi Pico W",  "E-Ink Display", "Aruino IDE"]
     },
@@ -19,7 +19,7 @@ const projects = [
         id: "nexus",
         title: "NEXUS Arduino Network Server",
         category: "Networking",
-        gif: "assets/Locally-hosted-server_web.gif",
+        gif: "assets/Locally-hosted-server_web.webp",
         description: "NEXUS is a network server built using Arduino that facilitates communication and data exchange between multiple devices in a local network. The server updates a LED on the Arduino Live as well as is able to recieve and display a message sent over the network.",
         technologies: ["Arduino Nano ESP32","Arduino IDE", "JSON", "HTTP"]
     },
@@ -101,7 +101,7 @@ function showProjects() {
                     <p class="label">Demonstration</p>
                     <div class="demo-frame">
                         ${project.gif
-                            ? `<img src="${project.gif}" alt="${project.title} demonstration">`
+                            ? `<img src="${project.gif}" alt="${project.title} demonstration" loading="lazy" decoding="async">`
                             : ""
                         }
                     </div>
